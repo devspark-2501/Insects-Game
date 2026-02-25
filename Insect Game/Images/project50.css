@@ -1,0 +1,138 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  color: white;
+  background-color: #516dff;
+  font-family: 'Press Start 2P', sans-serif;
+  height: 100vh;
+  overflow: hidden;
+  margin: 0;
+  text-align: center;
+}
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  width: 100vw;
+  transition: margin-top 0.5s ease-in-out;
+}
+.screen.up {
+  margin-top: -100vh;
+}
+
+h1 {
+  line-height: 1.4;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background-color: white;
+  border: none;
+  color: #516dff;
+  padding: 15px 25px;
+  font-family: inherit;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+.btn:hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.insects-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  gap: 25px;
+}
+.insects-list li {
+  margin: 10px;
+}
+
+.choose-insect-btn {
+  background-color: transparent;
+  border: 2px solid white;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  width: 150px;
+  height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.2s ease;
+}
+.choose-insect-btn:hover {
+  transform: scale(1.05);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.choose-insect-btn img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+/* Game container styling */
+.game-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.time,
+.score {
+  position: absolute;
+  top: 20px;
+}
+.time {
+  left: 20px;
+}
+.score {
+  right: 20px;
+}
+
+.message {
+  line-height: 1.7;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 20px;
+  width: 100%;
+  text-align: center;
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -150%);
+  transition: transform 0.4s ease-in, opacity 0.4s;
+}
+.message.visible {
+  opacity: 1;
+  transform: translate(-50%, 150%);
+}
+
+.insect {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  position: absolute;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.3s ease-in;
+}
+.insect img {
+  width: 100px;
+  height: 100px;
+}
+.insect.caught {
+  transform: translate(-50%, -50%) scale(0);
+}
