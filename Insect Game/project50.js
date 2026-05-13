@@ -7,6 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const scoreEl = document.getElementById("score");
   const messageEl = document.getElementById("message");
 
+  // clock time
   let seconds = 0;
   let score = 0;
   let selectedInsect = {};
